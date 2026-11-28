@@ -707,7 +707,7 @@ static void test9(void)
     intdict_insert(&dict, keys[i], &values[i], NULL);
   }
 
-  intdict_destroy(&dict, (IntDictDestructorFn *)NULL, &dict);
+  intdict_destroy(&dict, NULL, &dict);
   intdict_init(&dict);
 
   assert(intdict_count(&dict) == 0);
@@ -721,7 +721,7 @@ static void test9(void)
     assert("not empty" == NULL);
   }
 
-  intdict_destroy(&dict, (IntDictDestructorFn *)NULL, &dict);
+  intdict_destroy(&dict, NULL, &dict);
 }
 
 static void test10(void)
