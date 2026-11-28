@@ -718,7 +718,7 @@ static void test9(void)
     ptrdict_insert(&dict, &keys[i], &values[i], NULL);
   }
 
-  ptrdict_destroy(&dict, (PtrDictDestructorFn *)NULL, &dict);
+  ptrdict_destroy(&dict, NULL, &dict);
   ptrdict_init(&dict);
 
   assert(ptrdict_count(&dict) == 0);
@@ -732,7 +732,7 @@ static void test9(void)
     assert("not empty" == NULL);
   }
 
-  ptrdict_destroy(&dict, (PtrDictDestructorFn *)NULL, &dict);
+  ptrdict_destroy(&dict, NULL, &dict);
 }
 
 static void test10(void)
