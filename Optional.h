@@ -55,6 +55,7 @@ History:
   CJB: 27-Oct-26: Preserve NULL when Clang supports -Wnull-to-nonoptional.
   CJB: 29-Oct-26: Leave diagnostic severity to the build options.
   CJB: 19-Nov-26: Make inclusion of "StrExtra.h" conditional to allow use from Godbolt.
+  CJB: 28-Nov-26: Preserve the standard library's definition of NULL.
  */
 
 #ifndef Optional_h
