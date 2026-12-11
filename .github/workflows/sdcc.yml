@@ -21,7 +21,7 @@ jobs:
 
       - name: Compile, link and run portable tests
         env:
-          CFLAGS: --enable-warning 378
+          CFLAGS: --strictaliasing --enable-warning 378
         run: |
           sdcc --version
           cmake -S . -B build-sdcc -DCMAKE_TOOLCHAIN_FILE=cmake/sdcc-z80.cmake \
