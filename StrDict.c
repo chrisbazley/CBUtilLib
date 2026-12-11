@@ -44,6 +44,8 @@
                   compound literal assignments.
   CJB: 22-Oct-26: Restore compound literal assignments now SDCC bug #4151
                   is fixed in the CI compiler.
+  CJB: 11-Dec-26: Use a checked local candidate in strdict_bisect_left so
+                  SDCC retains the non-null fact across comparator calls.
  */
 
 #include <stdbool.h>
@@ -387,14 +389,15 @@ size_t strdict_bisect_left(StrDict *const dict, char const *const key)
       }
     }
 
-    if (dict->candidate)
+    _Optional StrDictItem const *const candidate = dict->candidate;
+    if (candidate)
     {
       assert(dict->sought_key);
       assert(dict->compare(STRING_OR_NULL(dict->sought_key), key) == 0);
-      assert(dict->candidate >= array);
-      assert(dict->candidate < array + dict->nitems);
+      assert(candidate >= array);
+      assert(candidate < array + dict->nitems);
 
-      index = (size_t)(dict->candidate - array);
+      index = (size_t)(candidate - array);
       assert(index < dict->nitems);
       if (dict->compare(array[index].key, key) < 0)
       {
