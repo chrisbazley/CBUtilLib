@@ -1,12 +1,22 @@
 /* Copyright 2026 Christopher Bazley
  * SPDX-License-Identifier: LGPL-2.1-or-later
+ *
+ * History:
+ * CJB: 14-Dec-26: Allow tests to select a larger non-overlapping heap.
  */
 #include <stdio.h>
 #include <stdlib.h>
 
-/* A 4 KiB heap, separated from static data and the stack. */
-unsigned char __at (0xe000) __sdcc_heap[0x1000];
-unsigned char __at (0xf000) __sdcc_heap_end;
+/* Default to a 4 KiB heap above the simulator interface. */
+#ifndef CBUTIL_SDCC_HEAP_START
+#define CBUTIL_SDCC_HEAP_START 0xe000
+#endif
+#ifndef CBUTIL_SDCC_HEAP_END
+#define CBUTIL_SDCC_HEAP_END 0xf000
+#endif
+unsigned char __at (CBUTIL_SDCC_HEAP_START)
+    __sdcc_heap[CBUTIL_SDCC_HEAP_END - CBUTIL_SDCC_HEAP_START];
+unsigned char __at (CBUTIL_SDCC_HEAP_END) __sdcc_heap_end;
 
 /* uCsim interface configured by the CTest runner. */
 volatile unsigned char __at (0xdf00) simif;
