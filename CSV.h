@@ -34,6 +34,7 @@ History:
                   avoid undefined behaviour if the value is unrepresentable.
   CJB: 07-Apr-25: Dogfooding the _Optional qualifier.
   CJB: 17-May-26: Add support for outputting an array of type unsigned char.
+  CJB: 15-Dec-26: Omit floating-point parsing on SDCC, which lacks strtod.
 */
 
 #ifndef CSV_h
@@ -50,7 +51,9 @@ typedef enum
 {
   CSVOutputType_Int,
   CSVOutputType_Long,
+#ifndef __SDCC
   CSVOutputType_Double,
+#endif
   CSVOutputType_UChar,
 } CSVOutputType;
 
@@ -61,8 +64,9 @@ size_t csv_parse_string(const char *s, _Optional char *_Optional *endp,
  * Parses a string 's' that contains comma-separated numeric values and
  * assigns these values to 'nmemb' members of the 'output' array. The 'type'
  * argument specifies the type of the elements of this array. Internally,
- * the ANSI library function 'strtol' or 'strtod' is used to convert
- * the values. The input string will be read as far as the next line-ending;
+ * 'strtol' is used for integer values and 'strtod' for floating-point
+ * values. Only integer output types are available on SDCC.
+ * The input string will be read as far as the next line-ending;
  * this may be carriage return ('\r'), line feed ('\n'), or combinations
  * thereof. A pointer to the first character of the next line (i.e. the next
  * record) will be stored in '*endp', unless 'endp' is NULL. If the end of
@@ -89,6 +93,7 @@ static inline size_t csv_parse_as_long(const char *const s,
   return csv_parse_string(s, endp, output, CSVOutputType_Long, nmemb);
 }
 
+#ifndef __SDCC
 static inline size_t csv_parse_as_double(const char *const s,
                                          _Optional char *_Optional *const endp,
                                          _Optional double *const output,
@@ -96,6 +101,7 @@ static inline size_t csv_parse_as_double(const char *const s,
 {
   return csv_parse_string(s, endp, output, CSVOutputType_Double, nmemb);
 }
+#endif
 
 static inline size_t csv_parse_as_uchar(const char *const s,
                                         _Optional char *_Optional *const endp,
@@ -109,6 +115,8 @@ static inline size_t csv_parse_as_uchar(const char *const s,
 #define parse_csv_type CSVOutputType
 #define CSV_OUTPUT_TYPE_I CSVOutputType_Int
 #define CSV_OUTPUT_TYPE_L CSVOutputType_Long
+#ifndef __SDCC
 #define CSV_OUTPUT_TYPE_F CSVOutputType_Double
+#endif
 
 #endif /* CSV_h */

@@ -125,6 +125,7 @@ if(CMAKE_C_COMPILER_ID STREQUAL "clang")
 endif()
 
 set(SOURCES
+    CSV.c
     IntDict.c
     IntDictVIt.c
     LinkedList.c
@@ -137,7 +138,7 @@ set(SOURCES
 )
 
 if(NOT CMAKE_C_COMPILER_ID STREQUAL "SDCC")
-    list(APPEND SOURCES ArgUtils.c CSV.c FileRWInt.c StringBuf3.c TrigTable.c)
+    list(APPEND SOURCES ArgUtils.c FileRWInt.c StringBuf3.c TrigTable.c)
     if(NOT MSVC)
         list(APPEND SOURCES Strdup.c)
     endif()
