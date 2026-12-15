@@ -56,6 +56,7 @@ History:
   CJB: 29-Oct-26: Leave diagnostic severity to the build options.
   CJB: 19-Nov-26: Make inclusion of "StrExtra.h" conditional to allow use from Godbolt.
   CJB: 28-Nov-26: Preserve the standard library's definition of NULL.
+  CJB: 15-Dec-26: Enable the strtol veneer on SDCC.
  */
 
 #ifndef Optional_h
@@ -289,8 +290,6 @@ static inline _Optional void *optional_reallocarray(_Optional void *p, size_t n,
 #endif
 #endif
 
-/* Numeric conversion wrappers are not needed by the portable test subset. */
-#ifndef CBUTIL_SDCC
 static inline long optional_strtol(const char *restrict str,
                                    char *_Optional *restrict str_end, int base)
 {
@@ -299,6 +298,8 @@ static inline long optional_strtol(const char *restrict str,
 #undef strtol
 #define strtol(str, str_end, base) optional_strtol(str, str_end, base)
 
+#ifndef CBUTIL_SDCC
+/* These veneers are not used by the SDCC build. */
 static inline unsigned long optional_strtoul(const char *restrict str,
                                              char *_Optional *restrict str_end, int base)
 {

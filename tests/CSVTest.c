@@ -175,6 +175,7 @@ static void test2(void)
   }
 }
 
+#ifndef __SDCC
 static void test3(void)
 {
   /* Floating point string parsing */
@@ -243,6 +244,7 @@ static void test3(void)
     }
   }
 }
+#endif
 
 static void test4(void)
 {
@@ -251,7 +253,7 @@ static void test4(void)
   {
     const char *s;
     size_t n;
-    double expected[3];
+    unsigned char expected[3];
   } TestCase;
 
   static TestCase cases[] = {
@@ -261,7 +263,7 @@ static void test4(void)
     {"23, -476", 2, {23, 0}},
     {"23", 1, {23}},
     {"23, ", 2, {23, 0}},
-    {", -476", 2, {0, -0}},
+    {", -476", 2, {0, 0}},
     {",", 2, {0, 0}},
     {"\r", 0, {0}},
     {"\n", 0, {0}},
@@ -303,7 +305,7 @@ static void test4(void)
       size_t i;
       for (i = 0; i < nexp; ++i)
       {
-        assert(fabs(output[i] - cp->expected[i]) < DBL_EPSILON);
+        assert(output[i] == cp->expected[i]);
       }
 
       for (; i < ARRAY_SIZE(output); ++i)
@@ -335,6 +337,7 @@ static void test6(void)
   assert(endp == s + strlen(s));
 }
 
+#ifndef __SDCC
 static void test7(void)
 {
   /* Floating point parsing with null buffer pointer */
@@ -344,6 +347,7 @@ static void test7(void)
   assert(n == 3);
   assert(endp == s + strlen(s));
 }
+#endif
 
 static void test8(void)
 {
@@ -373,6 +377,7 @@ static void test10(void)
   assert(n == 3);
 }
 
+#ifndef __SDCC
 static void test11(void)
 {
   /* Floating point parsing with null end pointer */
@@ -381,6 +386,7 @@ static void test11(void)
   size_t const n = csv_parse_as_double(s, NULL, output, ARRAY_SIZE(output));
   assert(n == 3);
 }
+#endif
 
 static void test12(void)
 {
@@ -400,15 +406,21 @@ void CSV_tests(void)
   } unit_tests[] = {
     {"Integer string parsing", test1},
     {"Long integer string parsing", test2},
+#ifndef __SDCC
     {"Floating point string parsing", test3},
+#endif
     {"Unsigned char string parsing", test4},
     {"Integer string parsing with null buffer pointer", test5},
     {"Long integer string parsing with null buffer pointer", test6},
+#ifndef __SDCC
     {"Floating point parsing with null buffer pointer", test7},
+#endif
     {"Unsigned char parsing with null buffer pointer", test8},
     {"Integer string parsing with null end pointer", test9},
     {"Long integer string parsing with null end pointer", test10},
+#ifndef __SDCC
     {"Floating point parsing with null end pointer", test11},
+#endif
     {"Unsigned char parsing with null end pointer", test12},
   };
 

@@ -39,6 +39,7 @@
   CJB: 13-Jun-26: An outdated assertion previously prevented use of
                   CSVOutputType_UChar.
   CJB: 21-Sep-26: Declare variables when they are first assigned.
+  CJB: 15-Dec-26: Omit floating-point parsing on SDCC, which lacks strtod.
 */
 
 /* ISO library headers */
@@ -63,8 +64,13 @@ size_t csv_parse_string(const char *s, _Optional char *_Optional *endp,
 
   DEBUGF("CSV: Will parse string from %p, filling %zu members of array %p\n",
          (void *)s, nmemb, output);
+#ifdef __SDCC
+  assert(type == CSVOutputType_Int || type == CSVOutputType_Long ||
+         type == CSVOutputType_UChar);
+#else
   assert(type == CSVOutputType_Int || type == CSVOutputType_Long ||
          type == CSVOutputType_Double || type == CSVOutputType_UChar);
+#endif
   assert(s != NULL);
 
   /* Find the carriage return or linefeed at the end of this record */
@@ -109,6 +115,7 @@ size_t csv_parse_string(const char *s, _Optional char *_Optional *endp,
       {
         switch (type)
         {
+#ifndef __SDCC
           case CSVOutputType_Double:
           {
             _Optional double *const output_f = output;
@@ -116,6 +123,7 @@ size_t csv_parse_string(const char *s, _Optional char *_Optional *endp,
             DEBUGF("CSV: Decoded field %zu as %f\n", field, output_f[field]);
           }
           break;
+#endif
 
           case CSVOutputType_Long:
           {
