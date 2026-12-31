@@ -62,12 +62,6 @@ if(WARNINGS_AS_ERRORS AND CMAKE_SOURCE_DIR STREQUAL PROJECT_SOURCE_DIR)
         add_compile_options(/WX)
     elseif(CMAKE_C_COMPILER_ID STREQUAL "SDCC")
         add_compile_options(--Werror)
-        if(USE_OPTIONAL)
-            find_package(Python3 3.8 REQUIRED COMPONENTS Interpreter)
-            set(CMAKE_C_COMPILER_LAUNCHER
-                "${Python3_EXECUTABLE}"
-                "${PROJECT_SOURCE_DIR}/cmake/sdcc-diagnostics.py")
-        endif()
     else()
         add_compile_options(-Werror)
         if(USE_OPTIONAL)
