@@ -22,7 +22,10 @@
                   macro and exactly sized compound literals. Keep the vectors
                   and case tables static and const, without null padding.
                   Reorder case members to reduce structure padding.
+  CJB: 31-Dec-26: Enable test assertions before including inline functions.
 */
+
+#undef NDEBUG
 
 /* ISO library headers */
 #include <assert.h>

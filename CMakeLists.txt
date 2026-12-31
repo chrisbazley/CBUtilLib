@@ -40,9 +40,9 @@ if(CMAKE_C_COMPILER_ID STREQUAL "SDCC")
     add_compile_options(--std-c99 --max-allocs-per-node 100
         "SHELL:--disable-warning 110" "SHELL:--disable-warning 126")
     if(BUILD_TESTING)
-        # Keep test assertions active without filling the Z80 address space
-        # with expression strings. runtime.c supplies the failure handler.
-        add_compile_options("-Wp-include,${PROJECT_SOURCE_DIR}/tests/sdcc/compat.h")
+        # Use compact assertions for the simulator tests; the header honors
+        # NDEBUG whenever a source includes <assert.h>.
+        include_directories(BEFORE "${PROJECT_SOURCE_DIR}/tests/sdcc")
     endif()
 endif()
 
@@ -195,7 +195,7 @@ if(CMAKE_C_COMPILER_ID STREQUAL "SDCC")
     target_compile_definitions(CBUtil PUBLIC CBUTIL_SDCC)
     if(BUILD_TESTING)
         set_source_files_properties(${SOURCES} PROPERTIES
-            OBJECT_DEPENDS "${PROJECT_SOURCE_DIR}/tests/sdcc/compat.h")
+            OBJECT_DEPENDS "${PROJECT_SOURCE_DIR}/tests/sdcc/assert.h")
     endif()
 endif()
 

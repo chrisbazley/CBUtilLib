@@ -3,8 +3,14 @@
 #define CBUTIL_SDCC_COMPAT_H
 #include <assert.h>
 _Noreturn void cbutil_sdcc_assert(unsigned int line);
-/* Keep assertions active without storing every expression/function string
- * in the 16-bit address space. The test's name is printed before it runs. */
+/* runtime.c also supplies abort for freestanding test builds. */
+_Noreturn void abort(void);
+/* Keep assertion reporting compact without changing the meaning of NDEBUG.
+ * Test translation units undefine NDEBUG before this forced include. */
 #undef assert
+#ifdef NDEBUG
+#define assert(...) ((void)0)
+#else
 #define assert(...) ((__VA_ARGS__) ? (void)0 : cbutil_sdcc_assert(__LINE__))
+#endif
 #endif
