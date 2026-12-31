@@ -10,6 +10,13 @@ function(add_sdcc_test name source entry_point)
     set_source_files_properties(runtime.c "../${source}Test.c" PROPERTIES
         OBJECT_DEPENDS "${PROJECT_SOURCE_DIR}/tests/sdcc/compat.h")
     target_compile_definitions(${name} PRIVATE TEST_FUNCTION=${entry_point})
+    # The compact assertion header is included before the test source.
+    # Do not wait for the source's #undef NDEBUG.
+    if(ARGC GREATER 3)
+        target_compile_options(${name} PRIVATE ${ARGV3})
+    else()
+        target_compile_options(${name} PRIVATE -UNDEBUG)
+    endif()
     target_link_libraries(${name} PRIVATE CBUtil)
     target_link_options(${name} PRIVATE --data-loc 0xf000)
     add_test(NAME ${name}

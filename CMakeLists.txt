@@ -40,8 +40,8 @@ if(CMAKE_C_COMPILER_ID STREQUAL "SDCC")
     add_compile_options(--std-c99 --max-allocs-per-node 100
         "SHELL:--disable-warning 110" "SHELL:--disable-warning 126")
     if(BUILD_TESTING)
-        # Keep test assertions active without filling the Z80 address space
-        # with expression strings. runtime.c supplies the failure handler.
+        # Keep assertion reporting compact when enabled. runtime.c supplies
+        # the failure handler for the simulator-backed tests.
         add_compile_options("-Wp-include,${PROJECT_SOURCE_DIR}/tests/sdcc/compat.h")
     endif()
 endif()
