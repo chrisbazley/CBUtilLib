@@ -22,7 +22,10 @@
                   to cover the definitions now exported by CBUtilLib.
   CJB: 14-Oct-26: Suppress SDCC warnings about shifts in deliberately
                   unselected branches.
+  CJB: 31-Dec-26: Enable test assertions before including inline functions.
 */
+
+#undef NDEBUG
 
 #include <stdlib.h>
 #include <string.h>
