@@ -3,6 +3,8 @@
 #define CBUTIL_SDCC_COMPAT_H
 #include <assert.h>
 _Noreturn void cbutil_sdcc_assert(unsigned int line);
+/* runtime.c also supplies abort for freestanding test builds. */
+_Noreturn void abort(void);
 /* Keep assertion reporting compact without changing the meaning of NDEBUG.
  * Test translation units undefine NDEBUG before this forced include. */
 #undef assert
