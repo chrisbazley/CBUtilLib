@@ -33,3 +33,8 @@ add_sdcc_test(StrBuf StrBuf StringBuffer_tests)
 add_sdcc_test(StrExt StrExt StrExtra_tests)
 add_sdcc_test(Macro Macro MacroUtils_tests)
 add_sdcc_test(CSV CSV CSV_tests)
+
+add_sdcc_test(AssertEnabled sdcc/Assert assert_tests)
+target_compile_definitions(AssertEnabled PRIVATE EXPECTED_ASSERT_EVALUATIONS=1)
+add_sdcc_test(AssertDisabled sdcc/Assert assert_tests -DNDEBUG)
+target_compile_definitions(AssertDisabled PRIVATE EXPECTED_ASSERT_EVALUATIONS=0)
